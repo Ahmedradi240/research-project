@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع بحثي متكامل - الإنترنت وتطوير الذات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ====== VARIABLES ====== */
+        :root {
+            --primary: #6C63FF;
+            --secondary: #4A44C6;
+            --accent: #FF6584;
+            --success: #36D1DC;
+            --warning: #FF9A3D;
+            --dark: #2A2D43;
+            --light: #F8F9FF;
+            --gradient-1: linear-gradient(135deg, #6C63FF 0%, #4A44C6 100%);
+            --gradient-2: linear-gradient(135deg, #FF6584 0%, #FF9A3D 100%);
+            --gradient-3: linear-gradient(135deg, #36D1DC 0%, #5B86E5 100%);
+            --gradient-dark: linear-gradient(135deg, #1A1C2B 0%, #2A2D43 100%);
+            --shadow-sm: 0 5px 15px rgba(108, 99, 255, 0.1);
+            --shadow-md: 0 8px 25px rgba(108, 99, 255, 0.15);
+            --shadow-lg: 0 15px 35px rgba(108, 99, 255, 0.2);
+            --shadow-xl: 0 20px 50px rgba(108, 99, 255, 0.25);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ====== RESET & BASE ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* ====== GLASS MORPHISM ====== */
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ====== NAVIGATION ====== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo-text h1 {
+            font-size: 1.6rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 20px;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: calc(100% - 40px);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* ====== HERO SECTION ====== */
+        .hero {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(108, 99, 255, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 101, 132, 0.4) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff 30%, var(--success) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            animation: slideUp 1s ease 0.2s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 40px 0;
+            animation: slideUp 1s ease 0.4s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: slideUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 100%);
+            transform: translateX(100%);
+            transition: transform 0.6s ease;
+        }
+
+        .btn:hover::before {
+            transform: translateX(0);
+        }
+
+        .btn-primary {
+            background: var(--gradient-2);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 101, 132, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 101, 132, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* ====== CONTENT SECTIONS ====== */
+        .content-section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient-2);
+            border-radius: 10px;
+        }
+
+        .section-subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ====== TABS STYLES ====== */
+        .tabs-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            margin-bottom: 50px;
+        }
+
+        .tabs-header {
+            display: flex;
+            background: linear-gradient(to right, #f8f9ff, #eef1ff);
+            border-bottom: 2px solid rgba(108, 99, 255, 0.1);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs-header::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 220px;
+            padding: 25px;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover::after,
+        .tab-btn.active::after {
+            width: 100%;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            color: var(--primary);
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 50px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ====== CONTENT STYLES ====== */
+        .chapter {
+            margin-bottom: 50px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow-sm);
+            border-right: 5px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .chapter:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .chapter-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(108, 99, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chapter-title i {
+            color: var(--accent);
+        }
+
+        .content-box {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-right: 4px solid var(--success);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffeef1 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-right: 4px solid var(--accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .content-list {
+            list-style: none;
+            padding-right: 20px;
+            margin: 20px 0;
+        }
+
+        .content-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            padding-right: 30px;
+        }
+
+        .content-list li::before {
+            content: '→';
+            position: absolute;
+            right: 0;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .feature-title {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        /* ====== TIMELINE ====== */
+        .timeline {
+            position: relative;
+            margin: 50px 0;
+            padding-right: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 25px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-right: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: 18px;
+            top: 10px;
+            width: 15px;
+            height: 15px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 0 5px white;
+        }
+
+        .timeline-year {
+            position: absolute;
+            right: -80px;
+            top: 0;
+            background: var(--gradient-2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* ====== SERVICES GRID ====== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ====== FOOTER ====== */
+        .footer {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 80px 0 30px;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 40px;
+                transition: var(--transition);
+                box-shadow: var(--shadow-lg);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .hero {
+                padding: 140px 0 80px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .tab-btn {
+                min-width: 180px;
+                padding: 20px;
+            }
+            
+            .tab-content {
+                padding: 30px;
+            }
+            
+            .chapter {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .tabs-header {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                min-width: 100%;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline {
+                padding-right: 30px;
+            }
+            
+            .timeline-year {
+                position: relative;
+                right: 0;
+                margin-bottom: 10px;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>مشروع بحثي متكامل</h1>
+                </div>
+            </div>
+            
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="#internet" class="nav-link"><i class="fas fa-globe"></i> الإنترنت</a></li>
+                <li><a href="#selfdev" class="nav-link"><i class="fas fa-brain"></i> تطوير الذات</a></li>
+                <li><a href="#content" class="nav-link"><i class="fas fa-file-alt"></i> إدارة المحتوى</a></li>
+                <li><a href="#tech" class="nav-link"><i class="fas fa-laptop-code"></i> تقنية المعلومات</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> التواصل</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">مشروع بحثي شامل <span style="color: var(--success)">للإنترنت وتطوير الذات</span></h1>
+                <p class="hero-subtitle">بحث علمي متكامل يغطي الجوانب التقنية والاجتماعية والنفسية للإنترنت وتطوير الذات في العصر الرقمي</p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">أقسام بحثية</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">120+</div>
+                        <div class="stat-label">صفحة محتوى</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">85+</div>
+                        <div class="stat-label">مصدر علمي</div>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#internet" class="btn btn-primary">
+                        <i class="fas fa-play"></i> بدء الاستكشاف
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-download"></i> تحميل البحث
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internet Research Section -->
+    <section class="content-section" id="internet">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">بحث شامل عن شبكة الإنترنت</h2>
+                <p class="section-subtitle">دراسة متكاملة عن تاريخ الإنترنت، بنيتها التحتية، خدماتها، وتأثيرها على المجتمع</p>
+            </div>
+            
+            <div class="tabs-container">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="intro">
+                        <i class="fas fa-info-circle"></i> المقدمة
+                    </button>
+                    <button class="tab-btn" data-tab="history">
+                        <i class="fas fa-history"></i> التاريخ
+                    </button>
+                    <button class="tab-btn" data-tab="structure">
+                        <i class="fas fa-network-wired"></i> البنية
+                    </button>
+                    <button class="tab-btn" data-tab="security">
+                        <i class="fas fa-shield-alt"></i> الأمن
+                    </button>
+                </div>
+                
+                <!-- Introduction Tab -->
+                <div class="tab-content active" id="intro-tab">
+                    <div class="chapter">
+                        <h3 class="chapter-title"><i class="fas fa-info-circle"></i> المقدمة</h3>
+                        
+                        <div class="highlight-box">
+                            <p style="font-size: 1.2rem; line-height: 1.8;">
+                                <strong>تُعدُّ شبكة الإنترنت واحدة من أعظم الاختراعات البشرية في العصر الحديث، إذ غيّرت جذريًا طريقة تواصل البشر، وطبيعة الأعمال التجارية، وأنماط التعليم، ومجالات البحث العلمي، بل وأصبحت جزءًا لا ينفصل عن الحياة اليومية للأفراد والمؤسسات على حدٍّ سواء.</strong>
+                            </p>
+                        </div>
+                        
+                        <p>فمنذ ظهورها الأول كنظام بحثي محدود في ستينيات القرن الماضي، تطوّر الإنترنت ليصبح بنية تحتية عالمية تضمّ مليارات الأجهزة المتصلة، وتتيح تبادلًا فوريًا للمعلومات عبر القارات، وتنقل البيانات بسرعة تفوق كل ما كان متخيلاً قبل عقود قليلة.</p>
+                        
+                        <p>لا تكمن أهمية الإنترنت فقط في كونه وسيلة للتواصل أو مشاركة الملفات؛ بل في كونه عالمًا متكاملًا يدعم الابتكار، ويوفر فرصًا غير محدودة في مجالات التجارة الإلكترونية، الذكاء الاصطناعي، الصحة الرقمية، الإعلام، الترفيه، والتعليم عن بُعد.</p>
+                        
+                        <div class="content-box">
+                            <h4 style="color: var(--primary); margin-bottom: 15px;">أهداف البحث:</h4>
+                            <ul class="content-list">
+                                <li>تقديم دراسة مفصلة حول شبكة الإنترنت، بدءًا من نشأتها وتطورها التاريخي</li>
+                                <li>شرح بنيتها التقنية والبروتوكولات التي تُسيّر عملها</li>
+                                <li>استعراض خدماتها الأساسية، وتحدياتها، ومستقبلها المتوقع</li>
+                                <li>توضيح التأثيرات الاجتماعية والاقتصادية العميقة للإنترنت</li>
+                                <li>تناول الجوانب الأمنية والخصوصية في العالم الرقمي</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- History Tab -->
+                <div class="tab-content" id="history-tab">
+                    <div class="chapter">
+                        <h3 class="chapter-title"><i class="fas fa-history"></i> تاريخ ونشأة الإنترنت</h3>
+                        
+                        <p>يُعدّ تاريخ الإنترنت واحدًا من أهم التحولات التقنية في تاريخ البشرية الحديثة، حيث بدأ كمشروع عسكري محدود ثم توسّع تدريجيًا ليصبح شبكة عالمية تربط مليارات الأجهزة والأفراد حول العالم.</p>
+                        
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-year">1969</div>
+                                <div class="timeline-content">
+                                    <h4>ظهور شبكة ARPANET</h4>
+                                    <p>في عام 1969، تم تشغيل أول نموذج عملي لشبكة حاسوبية موزعة عُرفت باسم ARPANET، والتي تُعتبر النواة الأولى للإنترنت. بدأت الشبكة بأربع جامعات أمريكية، واستُخدمت لتبادل البيانات والنصوص البحثية.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-year">1983</div>
+                                <div class="timeline-content">
+                                    <h4>بروتوكولات TCP/IP</h4>
+                                    <p>مع توسع الشبكة، ظهرت الحاجة إلى بروتوكول موحّد يسمح للحواسيب المختلفة بالتواصل فيما بينها. وفي عام 1983، تم اعتماد بروتوكول TCP/IP رسميًا، وهو الحدث الذي يُعتبر البداية الحقيقية لولادة الإنترنت بصورته الحديثة.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-year">1991</div>
+                                <div class="timeline-content">
+                                    <h4>ظهور الويب (World Wide Web)</h4>
+                                    <p>في عام 1991، قدّم العالم تيم بيرنرز لي نظام الويب وهو مجموعة بروتوكولات وتقنيات (مثل HTTP و HTML) جعلت الإنترنت سهل الاستخدام ومتاحًا للجمهور.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h4 class="feature-title">البدايات العسكرية</h4>
+                                <p>في الخمسينيات والستينيات من القرن العشرين، كانت الولايات المتحدة تعيش ذروة الحرب الباردة، ما دفع وزارة الدفاع الأمريكية (البنتاغون) إلى البحث عن وسيلة اتصال قادرة على الصمود حتى في حال حدوث هجوم يستهدف مراكز الاتصال التقليدية.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <h4 class="feature-title">الانتقال للأكاديمي</h4>
+                                <p>خلال الثمانينيات، توسّع استخدام الإنترنت ليشمل الجامعات ومراكز الأبحاث حول العالم. تم إنشاء شبكات فرعية مثل NSFNET، التي أدّت دورًا محوريًا في نشر الإنترنت خارج الإطار العسكري.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                                <h4 class="feature-title">الانتشار العالمي</h4>
+                                <p>خلال التسعينيات، بدأت المتصفحات الأولى بالظهور مثل Netscape Navigator ثم Internet Explorer، مما ساعد على انتشار الإنترنت في المنازل والشركات. تضاعف عدد المستخدمين سنويًا، وبدأت الشركات التجارية تعتمد على الشبكة في التسويق والخدمات.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Structure Tab -->
+                <div class="tab-content" id="structure-tab">
+                    <div class="chapter">
+                        <h3 class="chapter-title"><i class="fas fa-network-wired"></i> بنية الإنترنت الأساسية</h3>
+                        
+                        <p>تُعد بنية الإنترنت الأساسية (Internet Infrastructure) الأساس الذي تقوم عليه عملية نقل البيانات حول العالم. ورغم أن المستخدم العادي لا يرى هذه المكوّنات، فإنها تعمل باستمرار خلف الكواليس لتوفير اتصال ثابت وسريع وغير منقطع.</p>
+                        
+                        <div class="services-grid">
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <h4>الخوادم</h4>
+                                <p>أجهزة كمبيوتر قوية تُخزن البيانات والمواقع والملفات والتطبيقات، تعمل 24/7 وتمتلك قدرات معالجة وتخزين عالية.</p>
+                            </div>
+                            
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <h4>مراكز البيانات</h4>
+                                <p>منشآت ضخمة تضم آلاف الخوادم، مزودة بأنظمة تبريد وطاقة واتصال سريع، توجد غالبًا في دول مختلفة لتحقيق السرعة وتقليل الضغط.</p>
+                            </div>
+                            
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <i class="fas fa-satellite-dish"></i>
+                                </div>
+                                <h4>الكابلات البحرية</h4>
+                                <p>أكثر من 95% من الإنترنت العالمي يمر عبر كابلات تحت البحر تمتد لآلاف الكيلومترات، تربط القارات ببعضها وتُعد أسرع وأرخص وسيلة لنقل البيانات عالميًا.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-box">
+                            <h4 style="color: var(--accent); margin-bottom: 15px;">البروتوكولات الأساسية:</h4>
+                            <ul class="content-list">
+                                <li><strong>TCP/IP:</strong> البروتوكول الأساسي للاتصال عبر الإنترنت</li>
+                                <li><strong>HTTP/HTTPS:</strong> بروتوكول نقل النص الفائق (مع/بدون تشفير)</li>
+                                <li><strong>DNS:</strong> نظام أسماء النطاقات يحول الأسماء إلى عناوين IP</li>
+                                <li><strong>FTP:</strong> بروتوكول نقل الملفات</li>
+                                <li><strong>SMTP/IMAP/POP3:</strong> بروتوكولات البريد الإلكتروني</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Self Development Section -->
+    <section class="content-section" id="selfdev" style="background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">بحث شامل عن تطوير الذات</h2>
+                <p class="section-subtitle">دراسة متعمقة لتطوير المهارات الشخصية والمهنية وأساليب النجاح في العصر الحديث</p>
+            </div>
+            
+            <div class="tabs-container">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="self-intro">
+                        <i class="fas fa-info-circle"></i> المقدمة
+                    </button>
+                    <button class="tab-btn" data-tab="self-goals">
+                        <i class="fas fa-bullseye"></i> الأهداف
+                    </button>
+                    <button class="tab-btn" data-tab="self-methods">
+                        <i class="fas fa-tools"></i> الطرق
+                    </button>
+                    <button class="tab-btn" data-tab="self-challenges">
+                        <i class="fas fa-exclamation-triangle"></i> التحديات
+                    </button>
+                </div>
+                
+                <!-- Self Development Intro -->
+                <div class="tab-content active" id="self-intro-tab">
+                    <div class="chapter">
+                        <h3 class="chapter-title"><i class="fas fa-info-circle"></i> المقدمة</h3>
+                        
+                        <div class="highlight-box">
+                            <p style="font-size: 1.2rem; line-height: 1.8;">
+                                <strong>تطوير الذات هو عملية مستمرة يسعى من خلالها الفرد لتحسين مهاراته وقدراته الشخصية والمهنية والاجتماعية بهدف الوصول إلى أفضل نسخة من نفسه. يمثل هذا المفهوم حجر الأساس لبناء النجاح والسعادة على المستويين الشخصي والمهني.</strong>
+                            </p>
+                        </div>
+                        
+                        <p>تطوير الذات لا يقتصر فقط على اكتساب مهارات جديدة، بل يشمل أيضًا تحسين التفكير، تعزيز الثقة بالنفس، إدارة الوقت بفعالية، وتنمية القدرة على التواصل مع الآخرين. إنه مسار شامل يدمج بين الجانب النفسي والعقلي والاجتماعي، مما يساعد على مواجهة تحديات الحياة بثقة وفعالية.</p>
+                        
+                        <p>مع تسارع التغيرات في عصر العولمة والتكنولوجيا الحديثة، أصبح تطوير الذات ضرورة لا غنى عنها. فالأفراد بحاجة إلى مواكبة التطورات المستمرة في سوق العمل وبيئات التعلم، واكتساب مهارات متنوعة تمكنهم من التكيف والنجاح.</p>
+                    </div>
+                </div>
+                
+                <!-- Self Development Goals -->
+                <div class="tab-content" id="self-goals-tab">
+                    <div class="chapter">
+                        <h3 class="chapter-title"><i class="fas fa-bullseye"></i> أهداف تطوير الذات</h3>
+                        
+                        <div class="content-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background: var(--gradient-2);">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h4 class="feature-title">تحسين المهارات الشخصية</h4>
+                                <p>التفكير النقدي، حل المشكلات، التواصل الفعّال، القيادة، الذكاء العاطفي، الإبداع، وتنمية العلاقات الاجتماعية.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background: var(--gradient-2);">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h4 class="feature-title">زيادة الإنتاجية والكفاءة</h4>
+                                <p>إدارة الوقت، تحديد الأولويات، استخدام التكنولوجيا، التركيز والانتباه، تخطيط المهام، ومتابعة الأداء.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background: var(--gradient-2);">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <h4 class="feature-title">تعزيز الصحة النفسية والعاطفية</h4>
+                                <p>التحكم في القلق، الثقة بالنفس، الوعي الذاتي، المرونة النفسية، التأمل، التفكير الإيجابي، والتوازن النفسي.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="content-box">
+                            <h4 style="color: var(--primary); margin-bottom: 15px;">أهداف رئيسية لتطوير الذات:</h4>
+                            <ul class="content-list">
+                                <li><strong>تحسين المهارات الشخصية:</strong> التفكير النقدي، حل المشكلات، التواصل الفعّال، القيادة، العلاقات الاجتماعية، الذكاء العاطفي، الإبداع</li>
+                                <li><strong>زيادة الإنتاجية:</strong> إدارة الوقت، تحديد الأولويات، استخدام التكنولوجيا، التركيز، تخطيط المهام، متابعة الأداء، التنظيم الشخصي</li>
+                                <li><strong>تعزيز الصحة النفسية:</strong> التحكم في القلق، الثقة بالنفس، الوعي الذاتي، المرونة النفسية، التأمل، التفكير الإيجابي، التوازن النفسي</li>
+                                <li><strong>تحقيق النجاح الشخصي والمهني:</strong> تحديد الأهداف، وضع خطة، متابعة التقدم، تحقيق التوازن، بناء السمعة المهنية، التعلم المستمر، التكيف مع التغيرات</li>
+                                <li><strong>التعلم المستمر:</strong> اكتساب مهارات جديدة، الدورات التدريبية، القراءة، المشاركة في ورش العمل، التفكير النقدي، التقييم الذاتي، تطبيق المعرفة</li>
+                                <li><strong>تعزيز المهارات الاجتماعية:</strong> الاستماع الجيد، التفاعل الإيجابي، إدارة الصراعات، العمل الجماعي، الاحترام المتبادل، مهارات التفاوض، بناء الثقة</li>
+                                <li><strong>التنمية الروحية والشخصية:</strong> التأمل الروحي، تحديد القيم، ممارسة الامتنان، التوازن بين العمل والحياة، الوعي بالذات، تطوير الصفات الشخصية، الاستمرار في النمو</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Management Section -->
+    <section class="content-section" id="content">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">إدارة المحتوى الرقمي</h2>
+                <p class="section-subtitle">استراتيجيات وأدوات إدارة المحتوى في العصر الرقمي</p>
+            </div>
+            
+            <div class="chapter">
+                <h3 class="chapter-title"><i class="fas fa-file-alt"></i> إدارة المحتوى</h3>
+                
+                <p>إدارة المحتوى الرقمي هي عملية إنشاء وتنظيم ونشر المحتوى عبر القنوات الرقمية المختلفة. تشمل استراتيجيات التسويق بالمحتوى، تحسين محركات البحث (SEO)، وإدارة وسائل التواصل الاجتماعي.</p>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h4>أنظمة إدارة المحتوى</h4>
+                        <p>WordPress, Joomla, Drupal لإدارة المواقع والمحتوى الرقمي</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h4>أدوات التحليل</h4>
+                        <p>Google Analytics, SEMrush, Ahrefs لتحليل أداء المحتوى</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <h4>إدارة وسائل التواصل</h4>
+                        <p>Hootsuite, Buffer, Sprout Social لإدارة المحتوى على منصات التواصل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="content-section" id="tech" style="background: linear-gradient(135deg, #f0f8ff 0%, #e6f0ff 100%);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">تقنية المعلومات</h2>
+                <p class="section-subtitle">أحدث التقنيات والمفاهيم في مجال تكنولوجيا المعلومات</p>
+            </div>
+            
+            <div class="chapter">
+                <h3 class="chapter-title"><i class="fas fa-laptop-code"></i> تقنية المعلومات الحديثة</h3>
+                
+                <p>تقنية المعلومات تشمل دراسة أنظمة الكمبيوتر، الشبكات، قواعد البيانات، الأمن السيبراني، الذكاء الاصطناعي، والحوسبة السحابية. تعتبر أساس التطور التكنولوجي في العصر الحديث.</p>
+                
+                <div class="content-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: var(--gradient-3);">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h4 class="feature-title">الحوسبة السحابية</h4>
+                        <p>IaaS, PaaS, SaaS - بنية تحتية كخدمة، منصة كخدمة، برمجيات كخدمة</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: var(--gradient-3);">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4 class="feature-title">الذكاء الاصطناعي</h4>
+                        <p>تعلم الآلة، معالجة اللغة الطبيعية، الرؤية الحاسوبية</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: var(--gradient-3);">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h4 class="feature-title">بلوك تشين</h4>
+                        <p>العملات الرقمية، العقود الذكية، الأنظمة اللامركزية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن المشروع</h3>
+                    <p>بحث علمي شامل يغطي موضوعات متعددة في مجال الإنترنت وتطوير الذات وتقنية المعلومات</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-researchgate"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الأقسام الرئيسية</h3>
+                    <ul class="footer-links">
+                        <li><a href="#internet"><i class="fas fa-chevron-left"></i> شبكة الإنترنت</a></li>
+                        <li><a href="#selfdev"><i class="fas fa-chevron-left"></i> تطوير الذات</a></li>
+                        <li><a href="#content"><i class="fas fa-chevron-left"></i> إدارة المحتوى</a></li>
+                        <li><a href="#tech"><i class="fas fa-chevron-left"></i> تقنية المعلومات</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>معلومات الاتصال</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:research@example.com"><i class="fas fa-envelope"></i> research@example.com</a></li>
+                        <li><a href="tel:+20123456789"><i class="fas fa-phone"></i> +20 123 456 789</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2024 مشروع بحثي متكامل. جميع الحقوق محفوظة.</p>
+                <p>تم التطوير بأيدي عربية باستخدام أحدث تقنيات الويب</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Tab Switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                // Remove active class from all buttons in this tab group
+                btn.closest('.tabs-header').querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                // Remove active class from all contents in this tab group
+                btn.closest('.tabs-container').querySelectorAll('.tab-content').forEach(c => {
+                    c.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                document.getElementById(tabId + '-tab').classList.add('active');
+            });
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                    navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Update active nav link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset + 100;
+            
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+        
+        // Add print button
+        const printBtn = document.createElement('button');
+        printBtn.innerHTML = '<i class="fas fa-print"></i> طباعة البحث';
+        printBtn.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cairo';
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        `;
+        printBtn.addEventListener('mouseenter', () => {
+            printBtn.style.transform = 'translateY(-5px)';
+            printBtn.style.boxShadow = '0 15px 30px rgba(108, 99, 255, 0.4)';
+        });
+        printBtn.addEventListener('mouseleave', () => {
+            printBtn.style.transform = 'translateY(0)';
+            printBtn.style.boxShadow = 'var(--shadow-lg)';
+        });
+        printBtn.addEventListener('click', () => window.print());
+        document.body.appendChild(printBtn);
+        
+        // Add animation to elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all feature cards and service cards
+        document.querySelectorAll('.feature-card, .service-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s, transform 0.6s';
+            card.style.transitionDelay = `${index * 0.1}s`;
+            observer.observe(card);
+        });
+        
+        // Load tab from URL hash
+        window.addEventListener('load', () => {
+            // Initialize first tab
+            document.querySelector('.tab-btn.active').click();
+            
+            // Check for hash in URL
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                const targetElement = document.getElementById(hash);
+                if (targetElement) {
+                    setTimeout(() => {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }, 500);
+                }
+            }
+        });
+        
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Ctrl + 1-4 to scroll to sections
+            if (e.ctrlKey && e.key >= '1' && e.key <= '4') {
+                e.preventDefault();
+                const sections = ['internet', 'selfdev', 'content', 'tech'];
+                const sectionIndex = parseInt(e.key) - 1;
+                if (sections[sectionIndex]) {
+                    const targetSection = document.getElementById(sections[sectionIndex]);
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            }
+            
+            // Ctrl + P to print
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>
